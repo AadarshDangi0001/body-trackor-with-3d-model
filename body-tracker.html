@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Body Motion Mirror</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">Body Motion Mirror</div>
+  <div class="status-bar">
+    <span><span class="dot" id="cam-dot"></span>CAMERA</span>
+    <span><span class="dot" id="pose-dot"></span>POSE ENGINE</span>
+    <span><span class="dot" id="avatar-dot"></span>3D AVATAR</span>
+  </div>
+</header>
+
+<div class="main">
+
+  <div class="cam-panel" id="cam-panel">
+    <div class="cam-label">Live Feed</div>
+    <video id="video" playsinline autoplay muted></video>
+    <canvas id="overlay"></canvas>
+    <div class="confidence-meter">
+      <div>POSE CONFIDENCE</div>
+      <div class="conf-bar"><div class="conf-fill" id="conf-fill"></div></div>
+    </div>
+    <div class="cam-placeholder" id="cam-placeholder">
+      <div class="icon">⬡</div>
+      <p>Camera not started</p>
+      <button class="start-btn" id="start-btn">Initialize Camera</button>
+    </div>
+    <div id="fps-counter">-- FPS</div>
+  </div>
+
+  <div class="avatar-panel">
+    <div class="avatar-label">3D Avatar</div>
+    <canvas id="three"></canvas>
+    <div class="joints-list">
+      <span id="jl-shoulder">SHOULDERS --</span>
+      <span id="jl-elbow">ELBOWS --</span>
+      <span id="jl-wrist">WRISTS --</span>
+      <span id="jl-hip">HIPS --</span>
+      <span id="jl-knee">KNEES --</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
